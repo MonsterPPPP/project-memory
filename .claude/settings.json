@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && cat memory-bank/projectbrief.md memory-bank/rules.md memory-bank/activeContext.md 2>/dev/null"
+          }
+        ]
+      }
+    ]
+  }
+}
+
