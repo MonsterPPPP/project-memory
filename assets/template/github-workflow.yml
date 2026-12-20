@@ -17,15 +17,3 @@ jobs:
           else
             python3 memory-bank/check.py --no-hook --range "${{ github.event.before }}..${{ github.sha }}"
           fi
-
-
-
-
-
-
-
-
-
-
-
-
