@@ -1,0 +1,19 @@
+name: 项目记忆检查
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 检查项目记忆
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 memory-bank/check.py --no-hook --range "origin/${{ github.base_ref }}...HEAD"
+          else
+            python3 memory-bank/check.py --no-hook --range "${{ github.event.before }}..${{ github.sha }}"
+          fi
